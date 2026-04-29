@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* Custom styles for glassmorphism and modern UI */
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-white/20 rounded-2xl shadow-lg;
+  }
+
+  .stat-card {
+    @apply bg-white rounded-2xl p-4 md:p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-emerald-50 hover:text-emerald-600 transition-all font-medium;
+  }
+
+  .sidebar-link.active {
+    @apply bg-emerald-50 text-emerald-600 font-semibold;
+  }
+
+  .btn-primary {
+    @apply bg-emerald-500 hover:bg-emerald-600 text-white px-5 md:px-6 py-2.5 md:py-2.5 rounded-xl font-medium transition-colors shadow-sm active:scale-[0.97];
+  }
+
+  .btn-secondary {
+    @apply bg-gray-100 hover:bg-gray-200 text-gray-700 px-5 md:px-6 py-2.5 md:py-2.5 rounded-xl font-medium transition-colors active:scale-[0.97];
+  }
+
+  .btn-danger {
+    @apply bg-red-500 hover:bg-red-600 text-white px-5 md:px-6 py-2.5 md:py-2.5 rounded-xl font-medium transition-colors shadow-sm active:scale-[0.97];
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 md:py-2.5 rounded-xl border border-gray-200 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 outline-none transition-all bg-white text-base md:text-sm;
+  }
+
+  .table-container {
+    @apply bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden;
+  }
+
+  .badge-present {
+    @apply bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .badge-absent {
+    @apply bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .badge-late {
+    @apply bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-xs font-semibold;
+  }
+}
+
+/* Mobile drawer slide-in animation */
+@keyframes slideIn {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.25s ease-out;
+}
+
+/* Prevent body scroll when mobile menu is open */
+body.menu-open {
+  overflow: hidden;
+}
